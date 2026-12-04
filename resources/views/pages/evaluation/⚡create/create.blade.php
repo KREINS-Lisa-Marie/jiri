@@ -1,7 +1,6 @@
 <main class="main-content" id="dashboard-top">
-    <x-topbar.topbar>{{__('pages/evaluation.evaluation_of')}}Jean Dupont</x-topbar.topbar>
+    <x-topbar.topbar>{{__('pages/evaluation.evaluation_of')}} {{$contact->first_name}} {{$contact->last_name}}</x-topbar.topbar>
     <div class="main-container">
-
 
         <div class="flex-row d-flex wrap space-between gap-24">
             <x-buttons.return-button></x-buttons.return-button>
@@ -10,10 +9,11 @@
                 {{__('pages/evaluation.mandatory')}}
             </p></div>
     <form wire:submit.prevent="store" action="" class="create-form">
-        @for($i=0; $i<=2; $i++)
+        @foreach($homeworks as $homework)
+
             <fieldset class="formfield m-b-32">
                 <legend class="sro">
-                    CV
+                    {{$homework->project->name}}
                 </legend>
                 <div class="d-flex flex-row gap-32 wrap project-container">
                     <div class="flex-1">
@@ -22,17 +22,28 @@
                                 {{__('pages/evaluation.project')}}
                             </x-lists.definition-term>
                             <x-lists.definition>
-                                CV
+                                {{$homework->project->name}}
                             </x-lists.definition>
                         </dl>
                         <div>
                             <dl>
                                 <x-lists.definition-term>
+                                    {{__('pages/evaluation.link_specs_project')}}
+                                </x-lists.definition-term>
+                                <x-lists.definition>
+                                    <a href="{{$homework->project->specifications}}" title="{{__('pages/evaluation.go_to_project')}}">
+                                        {{$homework->project->specifications}}
+                                    </a>
+
+                                </x-lists.definition>
+                            </dl>
+                            <dl>
+                                <x-lists.definition-term>
                                     {{__('pages/evaluation.link_project')}}
                                 </x-lists.definition-term>
                                 <x-lists.definition>
-                                    <a href="https://hfezhhfeihfe.com" title="{{__('pages/evaluation.go_to_project')}}">
-                                        https://hfezhhfeihfe.com
+                                    <a href="{{$homework->contact_id}}" title="{{__('pages/evaluation.go_to_project')}}">
+                                        {{$homework->project->specifications}}
                                     </a>
 
                                 </x-lists.definition>
@@ -42,7 +53,7 @@
                                     {{__('pages/evaluation.description_project')}}
                                 </x-lists.definition-term>
                                 <x-lists.definition>
-                                    Ici il y a une très grande description du projet que j en'ai pas encore pour le moment parce que je n'ai pas d'idées.
+                                    {{$homework->project->project_information}}
                                 </x-lists.definition>
                             </dl>
                         </div>
@@ -62,61 +73,21 @@
                         </tr>
                         </thead>
                         <tbody>
+                        @foreach($criterias[$homework->id] as $criteriaName)
+                            {{-- id => [criteriaName, criteriaName,..]  --}}
                         <tr>
                             <th scope="row">
-                                Headingsmap
+                                {{$criteriaName}}
                             </th>
                             <td>
-                                <input type="radio" name="headingsmap" value="yes">
+                                <input type="radio" name="{{$homework->id}}-{{$criteriaName}}" value="true">
                             </td>
                             <td>
-                                <input type="radio" name="headingsmap" value="no">
+                                <input type="radio" name="{{$homework->id}}-{{$criteriaName}}"
+                                       {{--si je ne mets pas l'id du projet avant, ça confuse avec les id des autres radios et projets--}} value="false">
                             </td>
                         </tr>
-                        <tr>
-                            <th scope="row">
-                                Contrast
-                            </th>
-                            <td>
-                                <input type="radio" name="contrast" value="yes">
-                            </td>
-                            <td>
-                                <input type="radio" name="contrast" value="no">
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                Arias
-                            </th>
-                            <td>
-                                <input type="radio" name="aria" value="yes">
-                            </td>
-                            <td>
-                                <input type="radio" name="aria" value="no">
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                Accessibilité
-                            </th>
-                            <td>
-                                <input type="radio" name="accessibility" value="yes">
-                            </td>
-                            <td>
-                                <input type="radio" name="accessibility" value="no">
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                Microdatas
-                            </th>
-                            <td>
-                                <input type="radio" name="microdata" value="yes">
-                            </td>
-                            <td>
-                                <input type="radio" name="microdata" value="no">
-                            </td>
-                        </tr>
+                        @endforeach
                         </tbody>
                     </table>
                     <div class="flex-1">
@@ -147,7 +118,7 @@
                     </div>
                 </div>
             </fieldset>
-        @endfor
+        @endforeach
 
     <fieldset class="formfield m-b-32">
         <legend class="sro">
