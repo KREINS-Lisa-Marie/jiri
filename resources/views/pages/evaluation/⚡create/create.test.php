@@ -14,7 +14,20 @@ it('renders successfully', function () {
 });
 
 it('verifies that the evaluation create page is showing content elements in the right order', function () {
-    Livewire::test('pages::evaluation.create')
+
+    $contact = \App\Models\Contact::factory()->create();
+    $project = \App\Models\Project::factory()->create();
+    $criteria = \App\Models\Criteria::factory()->create(['name'=>['Headingsmap', 'Validator', 'ColorContrast']]);
+    $jiri = \App\Models\Jiri::factory()->create(['user_id'=>$this->user->id]);
+
+    \App\Models\Homework::create([
+       'jiri_id' => $jiri->id,
+       'project_id' => $project->id,
+       'criteria_id' => $criteria->id,
+       'weighting' => 100,
+    ]);
+
+    Livewire::test('pages::evaluation.create', ['jiri'=>$jiri, 'contact'=>$contact])
         ->assertStatus(200)
         ->assertSeeInOrder(['Évaluation de', 'Retour', 'Critères', 'Commentaire sur le projet', 'Cote', 'Commentaire globale de l’évaluation', 'Cote globale', 'Enregistrer']);
 });
