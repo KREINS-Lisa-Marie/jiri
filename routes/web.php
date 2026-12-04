@@ -83,9 +83,9 @@ Route::livewire('/{locale}/dashboard/{jiri}/index', 'pages::dashboard.index')->n
 
 
 
-Route::livewire('/{locale}/evaluation/create', 'pages::evaluation.create')->name('pages::evaluation.create');
+Route::livewire('/{locale}/evaluation/{jiri}/{contact}', 'pages::evaluation.create')->name('pages::evaluation.create');
 
-Route::livewire('/{locale}/evaluator', 'pages::evaluator.index')->name('pages::evaluator.index');
+Route::livewire('/{locale}/evaluator/{token}', 'pages::evaluator.index')->name('pages::evaluator.index');
 
 
 Route::livewire('/{locale}/profil', 'pages::profil.index')->name('pages::profil.index')->middleware([
