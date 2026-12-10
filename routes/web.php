@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PublicInfoController;
 use Illuminate\Support\Facades\Route;
 /*
 Route::get('/', function () {
@@ -9,6 +10,19 @@ Route::get('/', function () {
 /*Route::get('/', function () {
     return redirect()->route('pages.home.index');
 })->name('pages.home.index');*/
+
+Route::get('/information', function () {
+    return redirect()->route('public.information', ['locale' => app()->getLocale()]);
+});
+
+Route::get('/{locale}/information',  [PublicInfoController::class, 'index'])->name('public.information');
+
+Route::get('/{locale}/legals', function () {
+    return view('public.legals');
+})->name('public.legals');
+
+
+
 
 Route::get('/', function () {
     if (auth()->check()) {
