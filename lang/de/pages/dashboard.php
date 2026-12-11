@@ -25,4 +25,12 @@ return [
 
     'to_evaluate'=>'Zu bewerten',
     'evaluated'=>'Bewertet',
+
+    'global_score'=>'Gesamtnote',
+    'global_comment'=>'Schlusskommentar des Bewerters',
+    'comments'=>'Kommentare',
+    'scores'=>'Noten',
+    'projects'=>'Projekte',
+    'evaluation_of'=>'Bewertung von',
+    'by'=>'von',
 ];

@@ -43,4 +43,20 @@ return [
                 The criteria must be answerable with “yes” or “no”.',
     'weighting_info' => ' Add the weighting per project in %. The total cannot exceed 100%.',
 
+    'finished' => 'Finished',
+    'not_finished' => 'In progress',
+    'edit_exam' => 'Edit the exam',
+    'name_required' => 'Exam name*',
+    'date_required' => 'Date*',
+    'time_required' => 'Time*',
+    'no_evaluator' => 'No evaluator selected',
+    'no_evaluated' => 'No evaluated person selected',
+    'choose_contact' => 'Choose a contact',
+    'add_to_evaluators' => 'Add contact',
+    'add_to_evaluated' => 'Add contact',
+    'no_contact_chosen' => 'No contact selected',
+    'no_project_chosen' => 'No project selected',
+    'delete' => 'Delete',
+
+    'add_contact' => 'Create a new contact'
 ];

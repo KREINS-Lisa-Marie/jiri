@@ -10,7 +10,7 @@ return [
     'my_evaluations' => 'Mes évaluations',
     'evaluator' => 'Evaluateur',
     'exam_results' => 'Résultats de l’épreuve',
-    'student' => 'Evalué',
+    'student' => 'Évalué',
     'contact' => 'Contact',
     'project' => 'Projet',
     'note' => 'Cote',
@@ -24,6 +24,14 @@ return [
     'save' => 'Enregistrer',
 
     'to_evaluate'=>'A évaluer',
-    'evaluated'=>'Evalué',
+    'evaluated'=>'Évalué',
+
+    'global_score'=>'Cote globale',
+    'global_comment'=>'Commentaire global de l’évaluateur',
+    'comments'=>'Commentaire global de l’évaluateur',
+    'scores'=>'Commentaire global de l’évaluateur',
+    'projects'=>'Projets',
+    'evaluation_of'=>'Évaluation de',
+    'by'=>'par',
 
 ];

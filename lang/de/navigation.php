@@ -29,6 +29,6 @@ return [
     'go_to_homepage' => 'Zur Dashboard-Seite gehen',
     'logo_go_login' => 'Zur Anmeldeseite gehen',
 
-
+    'register'=>'Registrieren',
 
 ];

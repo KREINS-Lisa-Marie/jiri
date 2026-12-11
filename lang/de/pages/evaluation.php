@@ -17,4 +17,8 @@ return [
     'global_comment' => 'Gesamtkommentar zur Bewertung',
     'global_points' => 'Gesamtnote',
     'save' => 'Speichern',
+
+
+    'project_comment_placeholder' => 'Michelangelo hat seine Projekte gut umgesetzt. Er hat einige Schwierigkeiten mit dem Design und den Abständen, aber insgesamt ist das Projekt gut gemacht. Seine Headingsmap ist korrekt und im Totalvalidator hat er keine Fehler. Im Backend ist das Projekt gut, aber es fehlt etwas Frontend-Design, vor allem Animationen',
+    'global_comment_placeholder' => 'Michelangelo hat seine Projekte gut umgesetzt. Er hat einige Schwierigkeiten mit dem Design und den Abständen, aber insgesamt ist das Projekt gut gemacht. Seine Headingsmap ist korrekt und im Totalvalidator hat er keine Fehler. Im Backend ist das Projekt gut, aber es fehlt etwas Frontend-Design, vor allem Animationen',
 ];

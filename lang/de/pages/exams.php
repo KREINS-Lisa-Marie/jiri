@@ -43,4 +43,21 @@ return [
     'criteria_info' => 'Fügen Sie die Kriterien hinzu, nach denen Sie die Projekte bewerten möchten.
                 Die Kriterien müssen mit “Ja” oder “Nein” beantwortet werden können.',
     'weighting_info' => ' Fügen Sie die Gewichtung pro Projekt in % hinzu. Die Summe darf 100% nicht überschreiten.',
+
+    'finished' => 'Beendet',
+    'not_finished' => 'Laufend',
+    'edit_exam' => 'Prüfung bearbeiten',
+    'name_required' => 'Name der Prüfung*',
+    'date_required' => 'Datum*',
+    'time_required' => 'Uhrzeit*',
+    'no_evaluator' => 'Kein Bewerter ausgewählt',
+    'no_evaluated' => 'Kein Prüfling ausgewählt',
+    'choose_contact' => 'Einen Kontakt auswählen',
+    'add_to_evaluators' => 'Kontakt hinzufügen',
+    'add_to_evaluated' => 'Kontakt hinzufügen',
+    'no_contact_chosen' => 'Kein Kontakt ausgewählt',
+    'no_project_chosen' => 'Kein Projekt ausgewählt',
+    'delete' => 'Löschen',
+
+    'add_contact' => 'Neuen Kontakt erstellen'
 ];

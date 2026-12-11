@@ -25,4 +25,12 @@ return [
 
     'to_evaluate'=>'To evaluate',
     'evaluated'=>'Evaluated',
+
+    'global_score'=>'Overall score',
+    'global_comment'=>'Evaluator’s overall comment',
+    'comments'=>'Comments',
+    'scores'=>'Scores',
+    'projects'=>'Projects',
+    'evaluation_of'=>'Evaluation of',
+    'by'=>'by',
 ];
