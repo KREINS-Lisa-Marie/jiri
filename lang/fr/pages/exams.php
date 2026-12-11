@@ -43,4 +43,22 @@ return [
                     Il faut des critères auxquels on peut répondre “oui” ou “non”.',
     'weighting_info' => ' Ajoutez la pondération par projet en %. Vous ne pouvez pas dépasser un total de 100%.',
 
+
+    'finished' => 'Terminé',
+    'not_finished' => 'En cours',
+    'edit_exam' => 'Modifier l’épreuve',
+    'name_required' => 'Nom de l’épreuve*',
+    'date_required' => 'Date*',
+    'time_required' => 'Heure*',
+    'no_evaluator' => 'Pas d’évaluateur sélectionné',
+    'no_evaluated' => 'Pas d’évalué sélectionné',
+    'choose_contact' => 'Choisir un contact',
+    'add_to_evaluators' => 'Ajouter le contact',
+    'add_to_evaluated' => 'Ajouter le contact',
+    'no_contact_chosen' => 'Pas de contact sélectionné',
+    'no_project_chosen' => 'Pas de projet sélectionné',
+    'delete' => 'Supprimer',
+
+    'add_contact'=>'Créer un nouveau contact'
+
 ];
