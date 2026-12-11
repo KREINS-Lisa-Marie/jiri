@@ -2,9 +2,9 @@
     'currentexams' => [],
 ])
 @if(count($currentexams) > 0)
-    <div class="d-flex flex-row gap-24 wrap">
+    <div class="d-flex flex-row gap-24 wrap m-b-80">
     @foreach($currentexams as $currentexam)
-    <div class="flex current-exam-card m-b-80 position-relative">
+    <div class="flex current-exam-card position-relative">
         <div class="exam-state">
         </div>
         <div class="d-flex flex-c gap-12">
@@ -21,7 +21,7 @@
     @endforeach
     </div>
 @else
-    <div class="no-current-exam-card m-b-80">
+    <div class="no-current-exam-card">
         <p class="medium">
             {{__('pages/home.no_exam')}}
         </p>
