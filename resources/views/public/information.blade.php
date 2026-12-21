@@ -2,8 +2,8 @@
     <main class="public-heading m-l-r-main body-content">
         <section class="public-titles">
             <div>
-                <div>
-                    <h2 class="medium text-light-red h2-title">
+                <div class="w-100">
+                    <h2 class="medium text-light-red h2-title w-100">
                         {{__('public/information.title-info')}}
                     </h2>
                     <p class="medium subtitle">
@@ -23,7 +23,7 @@
                 </div>
             </div>
             <div>
-                <img src="{!! asset('assets/default/default.jpg') !!}" alt="{{__('public/information.jiri_img')}}"
+                <img src="{!! asset('assets/default/jiri-bsp.png') !!}" alt="{{__('public/information.jiri_img')}}"
                      class="header-img">
             </div>
         </section>

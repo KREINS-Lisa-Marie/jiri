@@ -1,22 +1,22 @@
 <div {{ $attributes->class(['bg-opacity', 'score-modal']) }} wire:keydown.escape.window ="closeModal()" >
     <section class="score-modal-content relative">
         <h2 class="h2-title medium">
-            Evaluation de Etudiant 1 par Evaluateur 4
+            {{__('pages/dashboard.evaluation_of')}} Etudiant 1 {{__('pages/dashboard.by')}} Evaluateur 4
         </h2>
         <x-buttons.modal-close-btn/>
         <table>
             <thead>
             <tr class="table-row">
                 <x-table.table-th-no-sort scope="col" class="">
-                    Projets
+                    {{__('pages/dashboard.projects')}}
                 </x-table.table-th-no-sort>
 
                 <x-table.table-th-no-sort scope="col" class="">
-                    Notes
+                    {{__('pages/dashboard.scores')}}
                 </x-table.table-th-no-sort>
 
                 <x-table.table-th-no-sort scope="col" class="">
-                    Commentaires
+                    {{__('pages/dashboard.comments')}}
                 </x-table.table-th-no-sort>
             </tr>
             </thead>
@@ -41,7 +41,7 @@
         <div class="global-score-row">
             <dl>
                 <x-lists.definition-term>
-                    Commentaire global de l’évaluateur
+                    {{__('pages/dashboard.global_comment')}}
                 </x-lists.definition-term>
                 <x-lists.definition>
                     Michel angelo a bien fait ses projets. Il a quelques difficultés avec le Design et les espaces, mais en global le projet est bien fait. Son headingsmap est correct et dans Totalvalidator il n’a pas d’erreurs. Niveau backend le projet est bien mais il manque un peu de design frontend surtout des animations
@@ -49,7 +49,7 @@
             </dl>
             <div class="global-final-score">
                 <p class="d-block m-b-16">
-                    Cote globale
+                    {{__('pages/dashboard.global_score')}}
                 </p>
                 <p class="d-block medium">
                    16/20

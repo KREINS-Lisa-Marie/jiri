@@ -50,7 +50,7 @@
                 </a>
             </li>
             <li class="nav__item__header">
-                <a href="#exams" class="nav__link__header {{ request()->routeIs('pages::home.index'.'/exams') ? 'active' : '' }}" aria-label="{{__('navigation.go_exams')}}" title="{{__('navigation.go_exams')}}">
+                <a href="{{route('pages::home.index', ['locale' => app()->getLocale()])}}#exams" class="nav__link__header {{ request()->routeIs('pages::home.index'.'/exams') ? 'active' : '' }}" aria-label="{{__('navigation.go_exams')}}" title="{{__('navigation.go_exams')}}">
                     <span>
                         <span>
                             <svg class="exams-icon"  width="12" height="16">
@@ -61,7 +61,7 @@
                 </a>
             </li>
             <li class="nav__item__header">
-                <a href="#contacts" class="nav__link__header {{ request()->routeIs('/#contacts') ? 'active' : '' }}" aria-label="{{__('admin/sidebar.go_contacts')}}" title="{{__('navigation.go_contacts')}}">
+                <a href="{{route('pages::home.index', ['locale' => app()->getLocale()])}}#contacts" class="nav__link__header {{ request()->routeIs('/#contacts') ? 'active' : '' }}" aria-label="{{__('admin/sidebar.go_contacts')}}" title="{{__('navigation.go_contacts')}}">
                     <span>
                         <svg class="contacts-icon" width="16" height="16">
                         <use href="#contacts-icon"></use>
@@ -71,7 +71,7 @@
                 </a>
             </li>
             <li class="">
-                <a href="#projects" class="nav__link__header {{ request()->routeIs('pages::home.index'.'/projects') ? 'active' : '' }}" aria-label="{{__('navigation.go_projects')}}" title="{{__('navigation.go_projects')}}">
+                <a href="{{route('pages::home.index', ['locale' => app()->getLocale()])}}#projects" class="nav__link__header {{ request()->routeIs('pages::home.index'.'/projects') ? 'active' : '' }}" aria-label="{{__('navigation.go_projects')}}" title="{{__('navigation.go_projects')}}">
                     <span>
                         <svg class="projects-icon" width="14" height="17" >
                         <use href="#projects-icon"></use>
@@ -82,7 +82,7 @@
         </ul>
 
         <div class="nav__container__header profile-disconnect-link medium">
-            <a href="{{route('pages::profil.index', ['locale' => app()->getLocale()])}}" class="nav__link__header {{ request()->routeIs('pages::products.index') ? 'active' : '' }}" title="{{__('navigation.go_profile')}}" aria-label="{{__('navigation.go_profile')}}">
+            <a href="{{route('pages::profil.index', ['locale' => app()->getLocale()])}}" class="nav__link__header {{ request()->routeIs('pages::profil.index') ? 'active' : '' }}" title="{{__('navigation.go_profile')}}" aria-label="{{__('navigation.go_profile')}}">
                 <span>
                     <svg class="profile-icon"  width="11" height="12">
                     <use href="#profile-icon"></use>

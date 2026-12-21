@@ -53,7 +53,9 @@
                                     {{__('pages/evaluation.description_project')}}
                                 </x-lists.definition-term>
                                 <x-lists.definition>
-                                    {{$homework->project->project_information}}
+                                    <p class="l-h-24">{{$homework->project->project_information}}
+                                    </p>
+
                                 </x-lists.definition>
                             </dl>
                         </div>
@@ -92,7 +94,7 @@
                     </table>
                     <div class="flex-1">
                         <div class="comment-project">
-                            <x-fields.textarea id="comment" name="comment" wire="comment" placeholder="Michel angelo a bien fait ses projets. Il a quelques difficultés avec le Design et les espaces, mais en global le projet est bien fait. Son headingsmap est correct et dans Totalvalidator il n’a pas d’erreurs. Niveau backend le projet est bien mais il manque un peu de design frontend surtout des animations">
+                            <x-fields.textarea id="comment" name="comment" wire="comment" placeholder="{{__('pages/evaluation.project_comment_placeholder')}}">
                                 {{__('pages/evaluation.comment_project')}}
                             </x-fields.textarea>
                         </div>
@@ -126,7 +128,7 @@
         </legend>
         <div class="two-columns global-evaluation">
             <x-fields.textarea name="global-comment" id="global-comment" wire="global-comment"
-                               placeholder="Michel angelo a bien fait ses projets. Il a quelques difficultés avec le Design et les espaces, mais en global le projet est bien fait. Son headingsmap est correct et dans Totalvalidator il n’a pas d’erreurs. Niveau backend le projet est bien mais il manque un peu de design frontend surtout des animations">
+                               placeholder="{{__('pages/evaluation.global_comment_placeholder')}}">
                 {{__('pages/evaluation.global_comment')}}
             </x-fields.textarea>
             <div class="global-points">

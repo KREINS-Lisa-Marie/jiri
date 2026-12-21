@@ -30,5 +30,5 @@ return [
     'logo_go_login' => 'Zur Anmeldeseite gehen',
 
     'register'=>'Registrieren',
-
+    'go_register' => 'Zur Seite für die Kontoerstellung',
 ];
