@@ -30,4 +30,5 @@ return [
     'logo_go_login' => 'Aller vers la page de connexion',
 
     'register'=>'Créer un compte',
+    'go_register'=>'Aller vers la page de création de compte',
 ];

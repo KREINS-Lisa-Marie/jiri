@@ -30,4 +30,5 @@ return [
     'logo_go_login' => 'Go to the login page',
 
     'register'=>'Register',
+    'go_register' => 'Go to the account creation page',
 ];
