@@ -7,12 +7,10 @@
             </p>
             <div>
                 <p class="welcome-evaluator">
-                    Bienvenue au site d’évaluation du jiri <span class="bold">{{$jiri->name}}</span>
+                    {{__('pages/evaluator.welcome_to_your_jiri')}} <span class="bold">{{$jiri->name}}</span>
                 </p>
                 <p class="">
-                    Pour évaluer un étudiant cliquez sur le bouton d’évaluation. Vous verrez au fur et à mésure combien
-                    de projets vous avez évalués pour chaque professeur. Veuillez s.v.p. toujours remplir l’évaluation
-                    complète d'au moins un projet.
+                    {{__('pages/evaluator.how_does_it_work')}}
                 </p>
             </div>
         </section>
