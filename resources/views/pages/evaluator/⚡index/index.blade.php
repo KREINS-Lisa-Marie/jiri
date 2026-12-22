@@ -1,24 +1,21 @@
-@php
-    $currentexam = null;
-    $direction = '';
-    $sortable = '';
-    $exams = [];
-    $sortField = 'name';
-    $contacts = [];
-    $evaluation_options = [
-               [
-                    'name' => "Non-évalué",
-                    'value' => false,
-                ],
-                [
-                    'name' => "Évalué",
-                    'value' => true,
-                ],
-]
-@endphp
 <main class="" id="dashboard-top">
-        <x-topbar.topbar>{{__('pages/evaluator.dashboard')}}</x-topbar.topbar>
+        <x-topbar.topbar>{{__('pages/evaluator.dashboard')}} - {{$jiri->name}}</x-topbar.topbar>
     <div class="main-container">
+        <section class="evaluator-info">
+            <p class="h2-title">
+                {{__('pages/evaluator.hello')}} {{$evaluator->first_name}} {{$evaluator->last_name}}
+            </p>
+            <div>
+                <p class="welcome-evaluator">
+                    Bienvenue au site d’évaluation du jiri <span class="bold">{{$jiri->name}}</span>
+                </p>
+                <p class="">
+                    Pour évaluer un étudiant cliquez sur le bouton d’évaluation. Vous verrez au fur et à mésure combien
+                    de projets vous avez évalués pour chaque professeur. Veuillez s.v.p. toujours remplir l’évaluation
+                    complète d'au moins un projet.
+                </p>
+            </div>
+        </section>
         <section>
             <x-titles.h2>{{__('pages/evaluator.evaluations')}}</x-titles.h2>
             <p class="m-b-32">
@@ -27,58 +24,47 @@
             <table class="table max-w-admin-web table-3">
                 <thead>
                 <tr>
-                    <x-table.table-th scope="col" sortable wire:click="sortBy('jiri')" :direction="$sortField === 'jiri'? $sortDirection : null" class="{{$sortField === 'jiri'? 'active-sort': ''}}">
+                    <x-table.table-th scope="col" sortable wire:click="sortBy('first_name')" :direction="$sortField === 'first_name'? $sortDirection : null" class="{{$sortField === 'first_name'? 'active-sort': ''}}">
                         {{__('pages/evaluator.students_to_evaluate')}}
-
                     </x-table.table-th>
-                    <x-table.table-th scope="col" sortable wire:click="sortBy('jiri')" :direction="$sortField === 'jiri'? $sortDirection : null" class="{{$sortField === 'jiri'? 'active-sort': ''}}">
-                        {{__('pages/evaluator.evaluations')}}
-                    </x-table.table-th>
-                    <x-table.table-th scope="col" sortable wire:click="sortBy('jiri')" :direction="$sortField === 'jiri'? $sortDirection : null" class="{{$sortField === 'jiri'? 'active-sort': ''}}">
+                    <x-table.table-th-no-sort scope="col" class="medium">
+                        {{__('pages/evaluator.projects_evaluated')}}
+                    </x-table.table-th-no-sort>
+                    <x-table.table-th-no-sort scope="col" class="medium">
                         {{__('pages/evaluator.action')}}
-
-                    </x-table.table-th>
+                    </x-table.table-th-no-sort>
                 </tr>
                 </thead>
                 <tbody>
-                @for($i=0; $i<=6; $i++)
+
+                    @foreach($students as $student)
                     <tr class="table-row position-relative">
                         <x-table.table-td class="table-full_name">
                             <span class="show-web">{{__('pages/evaluator.students_to_evaluate')}}</span>
-                            <span>{{__('pages/evaluator.student_to_evaluate')}}
-                            </span>
-                            John Doe
+                            {{$student->contact->first_name}} {{$student->contact->last_name}}
                         </x-table.table-td>
                         <x-table.table-td class="table-name fw-medium">
-                            <span class="show-web">{{__('pages/evaluator.evaluations')}}</span>
-
-                            <x-fields.select select_name="evaluated"
-                                                              label="{{--{{__('admin/orders.for_who')}}<!--Évaluations-->--}}"
-                                                              :options="$evaluation_options" wire="user_id">
-                            </x-fields.select>
+                            <span class="show-web">{{__('pages/evaluator.projects_evaluated')}}</span>
+                            <span>
+                                {{$evaluationProgress[$student->contact_id]}}
+                            </span>
                         </x-table.table-td>
+
                         <x-table.table-td class="table-state">
                             <span
-                                class="show-web">{{__('pages/evaluator.action')}}</span>
-                            <a href="" class="table-btn">
-                            <span>
-{{--                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15"
-                                     fill="none">
-  <path d="M4 13L0.5 14L1.5 10.5L11.5 0.5L14 3L4 13ZM1.5 10.5L4 13M9.5 2.5L12 5" stroke-linecap="round"
-        stroke-linejoin="round" stroke="black"/>
-</svg>--}}
-                            <svg class="evaluate-btn-icon" width="15" height="15">
-                            <use href="#evaluate-btn-icon"></use>
-                            </svg>
+                                class="show-web">{{__('pages/evaluator.action')}}
                             </span>
-                                <span>
+                            @if(!$isEvaluated[$student->contact_id])
+                            <x-buttons.icon-btn href="{{route('pages::evaluation.create', ['locale' => app()->getLocale(), 'jiri' => $jiri_id, 'contact' => $student->contact_id])}}" icon="edit" class="primary-btn" title="">
                                 {{__('pages/evaluator.evaluate')}}
-                            </span>
-                            </a>
+                            </x-buttons.icon-btn>
+                            @else
+                                <span>{{__('pages/evaluator.no_action')}}</span>
+                            @endif
                         </x-table.table-td>
 
                     </tr>
-                @endfor
+                    @endforeach
                 </tbody>
             </table>
         </section>
