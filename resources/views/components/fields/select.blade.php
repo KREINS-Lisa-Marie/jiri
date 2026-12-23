@@ -7,7 +7,7 @@
 
 <div class="text-field">
 <label for="{{$select_name}}" class="field__label">{{$label}}</label>
-<select name="{{$select_name}}" id="{{$select_name}}" class="select" wire:model.blur="{{$wire}}">
+<select name="{{$select_name}}" id="{{$select_name}}" class="select" wire:model.live="{{$wire}}">
     <option class="m-b-24" value="">{{__('fields/select.select_an_option')}}</option>
     @foreach($options as $option)
         <x-fields.select-option :option_value="$option['value']" :option_name="$option['name']"  />
