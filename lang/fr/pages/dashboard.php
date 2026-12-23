@@ -34,4 +34,8 @@ return [
     'evaluation_of'=>'Évaluation de',
     'by'=>'par',
 
+    'cancel'=>'Annuler',
+    'finish_jiri'=>'Terminer le jiri définitivement',
+    'confirm_finish'=>'Êtes-vous sur de vouloir terminer ce jiri définitivement? Aucun changement ne pourra être fait après. Cette action est irrévocable.',
+
 ];
