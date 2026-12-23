@@ -1,5 +1,5 @@
 <div class="textarea_field ">
-    <label for="{{$name}}" class="field__label">
+    <label for="{{$name}}" class="field__label medium">
         {!! $slot !!}
     </label>
     <textarea wire:model.blur="{{$wire}}" id="{{$id}}" name="{{$name}}" class="textarea field__input"
