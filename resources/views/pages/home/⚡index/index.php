@@ -6,6 +6,7 @@ use App\Models\Project;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Image;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -35,6 +36,7 @@ new class extends Component
     public string $last_name = '';
     public string $email = '';
     public $profile_img = null;
+    public $current_img = null;
 
     //Contact modal
 
@@ -132,6 +134,7 @@ new class extends Component
         $this->projectSuccessMessage = '';
         $this->project = Project::findOrFail($project->id);
 
+        $this->authorize('update', $project);   // ajouter car sinon policy ne marche pas
         $this->name = $project->name;
         $this->specifications = $project->specifications ?? '';
         $this->project_information = $project->project_information ?? '';
@@ -149,6 +152,7 @@ new class extends Component
         $this->project_information = '';
         $this->state = true;
 
+        $this->authorize('create', \App\Models\Project::class);   // ajouter car sinon policy ne marche pas
         $this->isopenProjectCreateModal = true;
     }
 
@@ -161,15 +165,21 @@ new class extends Component
         $this->first_name = '';
         $this->last_name = '';
         $this->profile_img = null;
+        $this->current_img = null;
         $this->email = '';
 
         if ($contact->exists) {
         $this->contact = Contact::findOrFail($contact->id);
         $user_id = Auth()->user();
+        $this->authorize('update', $contact);   // ajouter car sinon policy ne marche pas
         $this->first_name = $contact->first_name ?? '';
         $this->last_name = $contact->last_name ?? '';
-        $this->profile_img = $contact->profile_img ?? null;
+        $this->profile_img = null;
+        $this->current_img = $contact->profile_img ?? null;
         $this->email = $contact->email ?? '';
+        }
+        else{
+            $this->authorize('create', Contact::class);   // ajouter car sinon policy ne marche pas
         }
 
         $this->isopenContactModal = true;
@@ -241,8 +251,16 @@ new class extends Component
 
     }
 
+    public function mount()
+    {
+        $this->authorize('view-any', Project::class);
+        $this->authorize('view-any', Contact::class);
+        $this->authorize('view-any', Jiri::class);
+    }
+
     public function storeProject(): void
     {
+        $this->authorize('create', Project::class);
 
         $user_id = Auth::user()->id;
 
@@ -262,11 +280,11 @@ new class extends Component
 
         $this->projectSuccessMessage = __('pages/home.project_saved');
 
-        //$this->closeModal();
     }
 
     public function updateProject(): void
     {
+        $this->authorize('update',  $this->project);
 
         $user_id = Auth::user()->id;
 
@@ -285,12 +303,12 @@ new class extends Component
         ]);
 
         $this->projectSuccessMessage = __('pages/home.project_saved');
-
-
-        //$this->closeModal();
     }
+
+
     public function saveContact(): void
     {
+        $this->authorize('create', Contact::class);
 
         $user_id = Auth::user()->id;
 
@@ -305,31 +323,31 @@ new class extends Component
         if ($this->profile_img){
             //$image_path = $this->contact_image->store(config('contactimage.originals_path'), 's3');
             $image_path = $this->profile_img->store(config('contactimage.originals_path'), 'public');
-            $filename = basename($image_path); // = juste le nom de l'image sans les dossiers etc
-            $image = Image::decode(          //marche pas avec read
-            //    Storage::disk('s3')->get($image_path)
-            Storage::disk('public')->get($image_path)
-            );
+            $filename = pathinfo($image_path, PATHINFO_FILENAME) .'.jpg';
+            /*  je prends le nom sans le .jpeg, .png, .webP etc. et puis je lui donne .jpeg à la fin*/
+            /* basename($image_path); pas utiliser car sinon il prend encore le .png etc avec dans le nom */
+            $image = Image::fromUpload($this->profile_img);
             $sizes = config('contactimage.sizes');
-            $extension = config('contactimage.jpg_image_type');
             $compression = config('contactimage.jpg_compression');
 
             foreach ($sizes as $size){
-                $variant = clone $image;
 
-                $variant->scale($size['width']);
+                $variant = $image->scale(height: $size['height']);
+                $variant = $variant->toJpg()->quality($compression);
+
                 $variant_path = sprintf(
                     config('contactimage.variants_path_pattern'),
                     $size['width'],
                     $size['height']
                 );
-                /*\Storage::disk('s3')->put($variant_path.'/'.$filename,*/
-                    \Storage::disk('public')->put($variant_path.'/'.$filename,
-                    $variant->encodeUsingFormat(\Intervention\Image\Format::JPEG, quality: $compression));
+                /*\Storage::disk('s3')->put($variant_path.'/'.$filename,
+                    $variant->encodeUsingFormat(\Intervention\Image\Format::JPEG, quality: $compression))*/
+
+                $image_path = $variant->storePubliclyAs(path: $variant_path, name: $filename, disk: 'public');
             }
         }
         else{
-            $image_path = null;
+            $image_path = $this->current_img ?? null;
         }
 
 
@@ -343,8 +361,6 @@ new class extends Component
             Contact::create($validated_data);
         }
         $this->successMessage = __('pages/home.contact_saved');
-
-        //$this->closeModal();
     }
 
     public function updatedProjectSearch(): void
@@ -361,5 +377,11 @@ new class extends Component
         $this->resetPage('jiriPage');
     }
 
-
 };
+
+
+/*
+ * https://laravel.com/php/docs/images#uploaded-files
+ * https://laravel.com/php/docs/images#resizing-images
+ * https://www.php.net/manual/en/function.pathinfo.php
+ * */

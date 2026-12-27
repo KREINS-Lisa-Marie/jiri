@@ -70,7 +70,7 @@
             <div class="pagination max-w-admin-web">
                 {{ $jiris->links(data: ['scrollTo' => '#exams']) }}
                 {{--
-                pour que scroll pas jusque début de la page à chaque fois
+                  pour que scroll pas jusque début de la page à chaque fois
                 https://www.youtube.com/watch?v=AnjT6shAn3M
                 https://sysadmin-journal.com/laravel-livewire-table-pagination-scroll-behaviour
                 --}}
@@ -112,10 +112,11 @@
                         <tr class="table-row position-relative">
                             <x-table.table-td class="table-full_name">
                                 <span class="show-web">{{__('pages/home.contact_image')}}</span>
+                                {{--{{$available_contact->profile_img}}--}}
 
                                 @if($available_contact->profile_img)
-                                    <img src="{{Storage::disk('s3')->url('images/products/variants/288x288/'.basename($available_contact->profile_img))}}"
-                                         {{--{!! asset('storage/images/products/variants/288x288/'.basename($product->product_image)) !!}"--}} alt="{{__('admin/products.the_product_image')}}"
+                                    {{--{{Storage::disk('s3')->url('images/products/variants/288x288/'.basename($available_contact->profile_img))}}"--}}
+                                    <img src="{!! asset('storage/images/contacts/variants/100x100/'.pathinfo($available_contact->profile_img, PATHINFO_FILENAME).'.jpg') !!}" alt="{{__('admin/products.the_product_image')}}"
                                          class=" small_contact-img">
                                 @else
                                     <img src="{!! asset('assets/default/default.jpg') !!}" alt="{{__('pages/home.contact_img')}}"
@@ -186,8 +187,9 @@
                         <tr class="table-row position-relative">
                             <x-table.table-td class="table-full_name">
                                 <span class="show-web">{{__('pages/home.contact_image')}}</span>
+                                {{--{{$archived_contact->profile_img}}--}}
                                 @if($archived_contact->profile_img)
-                                    <img src="{{Storage::disk('s3')->url('images/products/variants/288x288/'.basename($archived_contact->profile_img))}}"
+                                    <img src="{!! asset('storage/images/contacts/variants/100x100/'.pathinfo($archived_contact->profile_img, PATHINFO_FILENAME) . '.jpg') !!}" {{--{{Storage::disk('s3')->url('images/products/variants/288x288/'.basename($archived_contact->profile_img))}}"--}}
                                          {{--{!! asset('storage/images/products/variants/288x288/'.basename($product->product_image)) !!}"--}} alt="{{__('admin/products.the_product_image')}}"
                                          class=" small_contact-img">
                                 @else
@@ -274,7 +276,7 @@
                         <x-table.table-td class="table-name fw-medium">
                             <span
                                 class="show-web">{{__('pages/home.project_state')}}</span>
-                            {{$project->state}}
+                            {{$project->state == 1 ? __('pages/home.active'): __('pages/home.archived')}}
                         </x-table.table-td>
                         <x-table.table-td class="table-state">
                             <span
@@ -306,15 +308,21 @@
 
         {{--        Contact     --}}
         @if($isopenContactModal)
-                <x-modals.contact.contact-update-modal :success-message="$successMessage"/>
+            @can('update', $contact)
+                <x-modals.contact.contact-update-modal :success-message="$successMessage" :current-img="$current_img" :profile_img="$profile_img"/>
+            @endcan
         @endif
 
         {{--        Project     --}}
         @if($isopenProjectUpdateModal)
+            @can('update', $project)
                 <x-modals.project-update-modal :project-information="$project_information" :project-success-message="$projectSuccessMessage"/>
+            @endcan
         @endif
         @if($isopenProjectCreateModal)
+            @can('create', \App\Models\Project::class)
                 <x-modals.project-create-modal :project-success-message="$projectSuccessMessage"/>
+            @endcan
         @endif
     </div>
 </main>
