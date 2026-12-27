@@ -3,10 +3,7 @@
     <div class="main-container">
 
         <div class="split-row">
-            <section class="admin-profile admin-profile-buttons">
-                <h2 class="sro">
-                    {{__('pages/profil.profile')}}
-                </h2>
+            <div class="admin-profile admin-profile-buttons">
                 <div class="change-lang medium border-radius-16 secondary-btn m-b-32">
                     <input type="checkbox" id="lang-switch"
                            class="change-lang--input sro">
@@ -29,7 +26,7 @@
                         {{__('pages/profil.logout')}}
                     </button>
                 </form>
-            </section>
+            </div>
 
             <section class="admin-profile-info small-section ">
                 <x-titles.h2>
