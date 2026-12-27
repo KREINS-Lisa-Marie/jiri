@@ -7,6 +7,5 @@
         {{$message}}
     </p>
     @enderror
-    <input type="email" id="email" name="email" class="field__input" placeholder="john@doe.com"
-           value="{{old('email')}}">
+    <input type="email" id="email" name="email" class="field__input" placeholder="john@doe.com" value="{{old('email')}}" aria-required="true">
 </div>
