@@ -6,7 +6,7 @@
                 <x-titles.h2>
                     {{__('auth/login.connect')}}
                 </x-titles.h2>
-                <a href="{{ route('login', ['locale' => __('general.currentLocale')]) }}"
+                <a href="{{ route('login', ['locale' => app()->getLocale()]) }}"
                    lang="{{app()->getLocale()}}"
                    hreflang="{{app()->getLocale()}}"
                    class="logo-link d-flex flex-a-i-center auth-logo"
