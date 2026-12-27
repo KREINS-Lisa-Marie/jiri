@@ -14,5 +14,9 @@ return [
             'height' => 100,
             'width' => 100,
         ],
+        'big' => [
+            'height' => 200,
+            'width' => 200,
+        ],
     ],
 ];
