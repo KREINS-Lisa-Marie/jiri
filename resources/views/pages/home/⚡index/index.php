@@ -134,6 +134,7 @@ new class extends Component
         $this->projectSuccessMessage = '';
         $this->project = Project::findOrFail($project->id);
 
+        $this->authorize('update', $project);   // ajouter car sinon policy ne marche pas
         $this->name = $project->name;
         $this->specifications = $project->specifications ?? '';
         $this->project_information = $project->project_information ?? '';
@@ -151,6 +152,7 @@ new class extends Component
         $this->project_information = '';
         $this->state = true;
 
+        $this->authorize('create', \App\Models\Project::class);   // ajouter car sinon policy ne marche pas
         $this->isopenProjectCreateModal = true;
     }
 
@@ -169,11 +171,15 @@ new class extends Component
         if ($contact->exists) {
         $this->contact = Contact::findOrFail($contact->id);
         $user_id = Auth()->user();
+        $this->authorize('update', $contact);   // ajouter car sinon policy ne marche pas
         $this->first_name = $contact->first_name ?? '';
         $this->last_name = $contact->last_name ?? '';
         $this->profile_img = null;
         $this->current_img = $contact->profile_img ?? null;
         $this->email = $contact->email ?? '';
+        }
+        else{
+            $this->authorize('create', Contact::class);   // ajouter car sinon policy ne marche pas
         }
 
         $this->isopenContactModal = true;
@@ -245,8 +251,16 @@ new class extends Component
 
     }
 
+    public function mount()
+    {
+        $this->authorize('view-any', Project::class);
+        $this->authorize('view-any', Contact::class);
+        $this->authorize('view-any', Jiri::class);
+    }
+
     public function storeProject(): void
     {
+        $this->authorize('create', Project::class);
 
         $user_id = Auth::user()->id;
 
@@ -270,6 +284,7 @@ new class extends Component
 
     public function updateProject(): void
     {
+        $this->authorize('update',  $this->project);
 
         $user_id = Auth::user()->id;
 
@@ -293,6 +308,7 @@ new class extends Component
 
     public function saveContact(): void
     {
+        $this->authorize('create', Contact::class);
 
         $user_id = Auth::user()->id;
 

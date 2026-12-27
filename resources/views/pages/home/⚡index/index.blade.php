@@ -308,15 +308,21 @@
 
         {{--        Contact     --}}
         @if($isopenContactModal)
+            @can('update', $contact)
                 <x-modals.contact.contact-update-modal :success-message="$successMessage" :current-img="$current_img" :profile_img="$profile_img"/>
+            @endcan
         @endif
 
         {{--        Project     --}}
         @if($isopenProjectUpdateModal)
+            @can('update', $project)
                 <x-modals.project-update-modal :project-information="$project_information" :project-success-message="$projectSuccessMessage"/>
+            @endcan
         @endif
         @if($isopenProjectCreateModal)
+            @can('create', \App\Models\Project::class)
                 <x-modals.project-create-modal :project-success-message="$projectSuccessMessage"/>
+            @endcan
         @endif
     </div>
 </main>
