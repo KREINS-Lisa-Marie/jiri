@@ -8,7 +8,7 @@ return [
     'head_office' => 'Hauptsitz:',
     'more_info_please' => 'Für weitere Informationen besuchen Sie bitte die offizielle Website:',
     'intellectual_property' => 'Geistiges Eigentum',
-    'intellectual_property_text' => 'Alle Inhalte dieser Website, einschließlich Texte, Bilder, Logos, Symbole und anderer Elemente, sind das ausschließliche Eigentum von Les pattes heureuses, sofern nicht anders angegeben. Jegliche Vervielfältigung, Verbreitung, Änderung, Anpassung oder Veröffentlichung, auch auszugsweise, dieser Inhalte ist ohne vorherige schriftliche Genehmigung von Les pattes heureuses strengstens untersagt.',
+    'intellectual_property_text' => 'Alle Inhalte dieser Website, einschließlich Texte, Bilder, Logos, Symbole und anderer Elemente, sind das ausschließliche Eigentum von Jiri, sofern nicht anders angegeben. Jegliche Vervielfältigung, Verbreitung, Änderung, Anpassung oder Veröffentlichung, auch auszugsweise, dieser Inhalte ist ohne vorherige schriftliche Genehmigung von Jiri strengstens untersagt.',
     'external_links' => 'Externe Links',
     'external_links_text' => 'Diese Website kann Links zu externen Websites enthalten, die ausschließlich zu Informationszwecken bereitgestellt werden. Der Herausgeber hat keinen Einfluss auf den Inhalt dieser Websites und übernimmt keine Verantwortung für deren Richtigkeit, Rechtmäßigkeit oder Zuverlässigkeit. Der Herausgeber kann nicht für direkte oder indirekte Schäden haftbar gemacht werden, die aus der Nutzung von Websites Dritter entstehen.',
     'personal_data' => 'Personenbezogene Daten',
