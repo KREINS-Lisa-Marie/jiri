@@ -53,4 +53,12 @@ return [
 
     'contact_saved' => 'Contact sauvegardé',
     'project_saved' => 'Projet sauvegardé',
+
+    'archived'=>'Archivé',
+    'active'=>'Actif',
+    'current_img'=>'Image actuelle',
+    'delete_new_img'=>'Supprimer la nouvelle Image',
+    'new_img'=>'Nouvelle image',
+    'no_new_img'=>'Aucune image choisie pour le moment. L’image par défaut sera utilisée.',
+    'change_img'=>'Si vous voulez changer l’image du contact, séléctionnez une nouvelle, sinon ne faites rien.',
 ];

@@ -53,4 +53,12 @@ return [
 
     'contact_saved' => 'Contact saved',
     'project_saved' => 'Project saved',
+
+    'archived' => 'Archived',
+    'active' => 'Active',
+    'current_img' => 'Current image',
+    'delete_new_img' => 'Delete the new image',
+    'new_img' => 'New image',
+    'no_new_img' => 'No image chosen yet. The default image will be used.',
+    'change_img' => 'If you want to change the contact’s image, select a new one. Otherwise, do nothing.',
 ];
