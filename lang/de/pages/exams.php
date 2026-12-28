@@ -44,8 +44,8 @@ return [
                 Die Kriterien müssen mit “Ja” oder “Nein” beantwortet werden können.',
     'weighting_info' => ' Fügen Sie die Gewichtung pro Projekt in % hinzu. Die Summe darf 100% nicht überschreiten.',
 
-    'finished' => 'Beendet',
-    'not_finished' => 'Laufend',
+    'finished' => 'Jiri starten',
+    'not_finished' => 'Jiri beenden',
     'edit_exam' => 'Prüfung bearbeiten',
     'name_required' => 'Name der Prüfung*',
     'date_required' => 'Datum*',
@@ -59,5 +59,9 @@ return [
     'no_project_chosen' => 'Kein Projekt ausgewählt',
     'delete' => 'Löschen',
 
-    'add_contact' => 'Neuen Kontakt erstellen'
+    'add_contact' => 'Neuen Kontakt erstellen',
+    'project_saved' => 'Änderungen gespeichert',
+    'details_saved' => 'Änderungen gespeichert',
+    'contacts_changed' => 'Änderungen gespeichert',
+    'no_project_found'=>'Kein Projekt gefunden',
 ];
