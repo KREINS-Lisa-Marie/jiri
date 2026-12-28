@@ -12,7 +12,7 @@
                 fill="black"/>
         </svg>
     </button>
-    <form wire:submit.prevent="storeProject" class="modal" wire:click.outside="closeModal()">
+    <form wire:submit.prevent="storeProject" class="modal drawer" wire:click.outside="closeModal()">
         @csrf
         <fieldset class="">
             <div class="d-flex flex-c gap-24 ">
@@ -42,7 +42,7 @@
             </x-buttons.submit-btn>
 
             @if($projectSuccessMessage)
-                <p class="success">
+                <p class="success success-modal">
                     {{$projectSuccessMessage}}
                 </p>
             @endif
