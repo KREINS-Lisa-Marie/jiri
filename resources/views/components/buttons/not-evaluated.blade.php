@@ -1,4 +1,7 @@
-<a href="" class="not-evaluated-btn">
+@props([
+    'href'=> '',
+])
+<a href="{{$href}}" class="not-evaluated-btn">
     <span class="evaluation">
     <svg class="evaluation-btn-icon" width="16" height="16">
         <use href="#evaluation-btn-icon"></use>
