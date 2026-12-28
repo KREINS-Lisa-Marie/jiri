@@ -1,5 +1,7 @@
 @props([
     'successMessage' => '',
+    'currentImg'=> null,
+    'profileImg'=> null,
 ])
 <div {{ $attributes->class(['bg-opacity']) }} wire:keydown.escape.window ="closeModal()" >
     <button wire:click="closeModal" class="close-modal d-inline">
@@ -11,7 +13,7 @@
                 fill="black"/>
         </svg>
     </button>
-    <form wire:submit.prevent="saveContact" class="modal" wire:click.outside="closeModal()"  enctype="multipart/form-data">
+    <form wire:submit.prevent="saveContact" class="modal drawer" wire:click.outside="closeModal()"  enctype="multipart/form-data">
         @csrf
         <fieldset>
             <div class="d-flex flex-c gap-24 ">
@@ -31,9 +33,46 @@
                         {{__('pages/home.first_name_required')}}
                     </x-fields.text>
                     <x-fields.email></x-fields.email>
-                    <x-fields.file name="profile_image" wire="profile_image" >
+                    @if($currentImg)
+                        <dl>
+                            <dt class="medium m-b-16">
+                                {{__('pages/home.current_img')}}
+                            </dt>
+                            <dd>
+                                {{--{{Storage::disk('s3')->url('images/contacts/variants/288x288/'.basename($available_contact->profile_img))}}"--}}
+                                <img src="{!! asset('storage/images/contacts/variants/200x200/'.pathinfo($currentImg, PATHINFO_FILENAME).'.jpg') !!}" alt="{{__('pages/home.current_img')}}" class="big_contact-img">
+                            </dd>
+                        </dl>
+                        <p class="l-h-24">
+                            {{__('pages/home.change_img')}}
+                        </p>
+                    @endif
+                    @if($profileImg)
+                        <dl>
+                            <dt class="medium m-b-16">
+                                {{__('pages/home.new_img')}}
+                            </dt>
+                            <dd>
+                                <img src="{{$profileImg->temporaryUrl()}}" alt="{{__('pages/home.profile_image')}}" class=" big_contact-img">
+                                {{--
+                                https://livewire.laravel.com/docs/4.x/uploads#temporary-preview-urls
+                                --}}
+                            </dd>
+                        </dl>
+                        <button type="button" class="primary-btn" wire:click="$set('profile_img', null)">
+                            {{__('pages/home.delete_new_img')}}
+                        </button>
+                        {{-- https://livewire.laravel.com/docs/4.x/actions#set --}}
+                        {{--Comme ça je ne dois pas faire une nouvelle fonction dans les fichiers--}}
+                    @endif
+                    <x-fields.file name="profile_img" wire="profile_img" >
                         {{__('pages/home.profile_image')}}
                     </x-fields.file>
+                    @if($profileImg ==null && $currentImg == null)
+                        <p>
+                            {{__('pages/home.no_new_img')}}
+                        </p>
+                    @endif
 
                 </div>
             </div>
@@ -42,7 +81,7 @@
             </x-buttons.submit-btn>
 
             @if($successMessage)
-                <p class="success">
+                <p class="success success-modal">
                     {{$successMessage}}
                 </p>
             @endif
