@@ -1,6 +1,7 @@
 @php(
     $currentRoute = Route::currentRouteName()
 )
+<!doctype html>
 <html lang="{{app()->getLocale()}}">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +15,7 @@
     <title>{{ $title ?? 'Jiri' }}</title>
     @vite(['resources/css/app.css'])
 </head>
-<body class="#dashboard-top">
+<body class="">
 @if( !in_array($currentRoute, ['login', 'auth.login', 'register', 'auth.register', 'password.request', 'auth.forgot-password','auth.reset-password', 'password.reset']))
     <x-sidebar></x-sidebar>
 @else
