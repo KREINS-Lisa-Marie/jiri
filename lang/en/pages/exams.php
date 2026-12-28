@@ -43,8 +43,8 @@ return [
                 The criteria must be answerable with “yes” or “no”.',
     'weighting_info' => ' Add the weighting per project in %. The total cannot exceed 100%.',
 
-    'finished' => 'Finished',
-    'not_finished' => 'In progress',
+    'finished' => 'Start the jiri',
+    'not_finished' => 'Finish the jiri',
     'edit_exam' => 'Edit the exam',
     'name_required' => 'Exam name*',
     'date_required' => 'Date*',
@@ -58,5 +58,9 @@ return [
     'no_project_chosen' => 'No project selected',
     'delete' => 'Delete',
 
-    'add_contact' => 'Create a new contact'
+    'add_contact' => 'Create a new contact',
+    'project_saved' => 'Changes saved',
+    'details_saved' => 'Changes saved',
+    'contacts_changed' => 'Changes saved',
+    'no_project_found'=>'No project found',
 ];

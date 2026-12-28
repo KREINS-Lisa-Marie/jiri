@@ -44,8 +44,8 @@ return [
     'weighting_info' => ' Ajoutez la pondération par projet en %. Vous ne pouvez pas dépasser un total de 100%.',
 
 
-    'finished' => 'Terminé',
-    'not_finished' => 'En cours',
+    'finished' => 'Commencer le jiri',
+    'not_finished' => 'Terminer le jiri',
     'edit_exam' => 'Modifier l’épreuve',
     'name_required' => 'Nom de l’épreuve*',
     'date_required' => 'Date*',
@@ -59,6 +59,10 @@ return [
     'no_project_chosen' => 'Pas de projet sélectionné',
     'delete' => 'Supprimer',
 
-    'add_contact'=>'Créer un nouveau contact'
+    'add_contact'=>'Créer un nouveau contact',
+    'project_saved'=>'Changements sauvés',
+    'details_saved'=>'Changements sauvés',
+    'contacts_changed'=>'Changements sauvés',
+    'no_project_found'=>'Pas de projet trouvé'
 
 ];
