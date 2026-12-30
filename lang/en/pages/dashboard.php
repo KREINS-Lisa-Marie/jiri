@@ -38,4 +38,7 @@ return [
     'cancel'=>'Cancel',
     'finish_jiri'=>'End jiri irrevocably',
     'confirm_finish' => 'Are you sure you want to finish this jiri permanently? No changes can be made afterwards. This action cannot be undone.',
+
+    'finish_evaluation' => 'Finish evaluation',
+    'see_score' => 'See the score',
 ];
