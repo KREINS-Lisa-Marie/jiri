@@ -5,7 +5,7 @@
              Mot de passe oublié
          </h1>
      </header>--}}
-     <main class="main-content" id="dashboard-top">
+     <main class="main-content" id="content">
          <section class="login-section">
              <div class="login-container">
                  <div class="d-flex flex-cr">

@@ -19,9 +19,8 @@
     <x-navigation.navigation></x-navigation.navigation>
 @endif
 
-<main class="public-main" id="content">
     {{ $slot }}
-</main>
+
 
 <x-public.footer></x-public.footer>
 

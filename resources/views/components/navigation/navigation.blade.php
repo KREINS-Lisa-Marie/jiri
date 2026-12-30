@@ -21,7 +21,7 @@
             </a>
 
 
-            <a href="#dashboard-top" class="sro skip" title="{{__('navigation.go_to_main_content')}}" aria-label="{{__('navigation.go_to_main_content')}}">
+            <a href="#content" class="sro skip" title="{{__('navigation.go_to_main_content')}}" aria-label="{{__('navigation.go_to_main_content')}}">
                 {{__('navigation.go_to_main_content')}}
             </a>
 
