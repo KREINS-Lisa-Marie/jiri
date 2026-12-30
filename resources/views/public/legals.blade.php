@@ -1,4 +1,5 @@
 <x-public.app title="{{__('general.legals')}}">
+    <main class="m-l-r-main body-content public-main" id="content">
     <section>
             <h2 class="legals-page-title h2-title p-l-r-24 m-l-r-auto max-w-desktop">
                 {{__('public/legals.legal-title')}}
@@ -70,4 +71,5 @@
         </div>
     </div>
     </section>
+    </main>
 </x-public.app>
