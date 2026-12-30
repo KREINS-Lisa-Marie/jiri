@@ -1,12 +1,12 @@
 <x-public.app :title="$title">
-    <main class="public-heading m-l-r-main body-content">
+    <main class="public-heading m-l-r-main body-content public-main" id="content" itemscope itemtype="https://schema.org/WebApplication">
         <section class="public-titles">
             <div>
                 <div class="w-100">
                     <h2 class="medium text-light-red h2-title w-100">
                         {{__('public/information.title-info')}}
                     </h2>
-                    <p class="medium subtitle">
+                    <p class="medium subtitle" itemprop="description">
                         {{__('public/information.subtitle')}}
                     </p>
                 </div>
@@ -25,9 +25,10 @@
             <div>
                 <img src="{!! asset('assets/default/jiri-bsp.png') !!}" alt="{{__('public/information.jiri_img')}}"
                      class="header-img">
+                <span class="sro" itemprop="name">Jiri</span>
             </div>
         </section>
-        <section class="simple-info-section bg-grey">
+        <section class="simple-info-section bg-grey" >
             <h2 class="h2-title medium">
                 {{__('public/information.less_paper')}}
             </h2>
@@ -115,63 +116,63 @@
             </div>
         </section>
 
-        <section class="public-how">
-            <h2 class="h2-title medium t-a-center">
+        <section class="public-how"  itemscope itemtype="https://schema.org/HowTo">
+            <h2 class="h2-title medium t-a-center" itemprop="name">
                 {{__('public/information.how_does_it_work')}}
             </h2>
             <div class="d-flex flex-row wrap public-show-content">
-                <div class="step-container">
-                    <div class="d-flex flex-col gap-12 wrap">
+                <div class="step-container" itemscope itemtype="https://schema.org/HowToStep" itemprop="step">
+                    <div class="d-flex flex-col gap-12 wrap" >
                         <p class="step">
                             1.
                         </p>
-                        <p class="step-title medium">
+                        <p class="step-title medium" itemprop="name">
                             {{__('public/information.prepare_exam')}}
                         </p>
                     </div>
-                    <p class="step-info">
+                    <p class="step-info" itemprop="text">
                         {{__('public/information.how_prepare_exam')}}
                     </p>
                 </div>
 
-                <div class="step-container">
+                <div class="step-container" itemscope itemtype="https://schema.org/HowToStep" itemprop="step">
                     <div class="d-flex flex-col gap-12 wrap">
                         <p class="step">
                             2.
                         </p>
-                        <p class="step-title  medium">
+                        <p class="step-title  medium" itemprop="name">
                             {{__('public/information.send_links')}}
                         </p>
                     </div>
-                    <p class="step-info">
+                    <p class="step-info" itemprop="text">
                         {{__('public/information.send_links_explanation')}}
                     </p>
                 </div>
 
-                <div class="step-container">
+                <div class="step-container" itemscope itemtype="https://schema.org/HowToStep" itemprop="step">
                     <div class="d-flex flex-col gap-12 wrap">
                         <p class="step">
                             3.
                         </p>
-                        <p class="step-title medium">
+                        <p class="step-title medium" itemprop="name">
                             {{__('public/information.evaluate')}}
                         </p>
                     </div>
-                    <p class="step-info">
+                    <p class="step-info" itemprop="text">
                         {{__('public/information.evaluate_explanation')}}
                     </p>
                 </div>
 
-                <div class="step-container">
+                <div class="step-container" itemscope itemtype="https://schema.org/HowToStep" itemprop="step">
                     <div class="d-flex flex-col gap-12 wrap">
                         <p class="step">
                             4.
                         </p>
-                        <p class="step-title medium">
+                        <p class="step-title medium" itemprop="name">
                             {{__('public/information.deliberation')}}
                         </p>
                     </div>
-                    <p class="step-info">
+                    <p class="step-info" itemprop="text">
                         {{__('public/information.deliberation_explanation')}}
                     </p>
                 </div>
