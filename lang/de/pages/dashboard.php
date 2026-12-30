@@ -38,4 +38,7 @@ return [
     'cancel'=>'Abbrechen',
     'finish_jiri'=>'Jiri unwiderruflich beenden',
     'confirm_finish' => 'Sind Sie sicher, dass Sie diesen Jiri endgültig abschließen möchten? Danach können keine Änderungen mehr vorgenommen werden. Diese Aktion kann nicht rückgängig gemacht werden.',
+
+    'finish_evaluation' => 'Bewertung abschließen',
+    'see_score' => 'Note ansehen',
 ];
