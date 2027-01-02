@@ -36,6 +36,12 @@ new class extends Component
 
         $attendance = Attendance::where('token', $token)->firstOrFail();    // first n'affiche pas d'erreru si token mauvais
         $this->jiri_id = $attendance->jiri_id;
+
+        session(['token' => $token]);
+        /*
+         https://laravel.com/php/docs/session#the-global-session-helper
+         *
+        */
     }
 
     public function render()

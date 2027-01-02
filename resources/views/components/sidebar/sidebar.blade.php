@@ -2,26 +2,46 @@
     <h1 class="sro" role="heading" aria-level="1">
         Jiri
     </h1>
+    @if(\Illuminate\Support\Facades\Auth::user())
     <nav class="nav__header sidebar-nav" role="navigation" aria-label="Main">
+        @else
+    <nav class="nav__header sidebar-nav-evaluator j-c-f-start" role="navigation" aria-label="Main">
+        @endif
         <div>
             <h2 class="sro" aria-level="2" role="heading">
                 {{--Navigation principale--}}
                 {{__('navigation.main_navigation')}}
             </h2>
 
-            <a href="{{ route('pages::home.index', ['locale' => app()->getLocale()]) }}"
-               lang="{{app()->getLocale()}}"
-               hreflang="{{app()->getLocale()}}"
-               class="logo-link"
-               title="{{__('navigation.logo_go_home')}}"
-               aria-label="{{__('navigation.logo_go_home')}}">
+            @if(\Illuminate\Support\Facades\Auth::user())
+                <a href="{{ route('pages::home.index', ['locale' => app()->getLocale()]) }}"
+                   lang="{{app()->getLocale()}}"
+                   hreflang="{{app()->getLocale()}}"
+                   class="logo-link"
+                   title="{{__('navigation.logo_go_home')}}"
+                   aria-label="{{__('navigation.logo_go_home')}}">
                 <span>
                     <svg class="logo-svg" width="75" height="42">
                     <use href="#logo-svg"></use>
                     </svg>
                 </span>
-            </a>
+                </a>
 
+
+            @elseif(session('token'))
+                <a href="{{ route('pages::evaluator.index', ['locale' => app()->getLocale(), 'token' =>session('token')]) }}"
+                   lang="{{app()->getLocale()}}"
+                   hreflang="{{app()->getLocale()}}"
+                   class="logo-link"
+                   title="{{__('navigation.logo_go_home')}}"
+                   aria-label="{{__('navigation.logo_go_home')}}">
+                <span>
+                    <svg class="logo-svg" width="75" height="42">
+                    <use href="#logo-svg"></use>
+                    </svg>
+                </span>
+                </a>
+            @endif
 
             <a href="#dashboard-top" class="sro skip" title="{{__('navigation.go_to_main_content')}}" aria-label="{{__('navigation.go_to_main_content')}}">
                 {{--Aller vers le contenu principal--}}
@@ -39,6 +59,7 @@
         </label>
 
         <ul class="flex flex-col sidebar-nav-links nav__container__header l-height-32 medium">
+            @if( Auth::user())
             <li class="nav__item__header">
                 <a href="{{route('pages::home.index', ['locale' => app()->getLocale()])}}" class="nav__link__header {{ request()->routeIs('pages::home.index') ? 'active' : '' }}" aria-label="{{__('navigation.go_home')}}" title="{{__('navigation.go_home')}}">
                     <span>
@@ -79,8 +100,22 @@
                     </span><span>{{__('navigation.projects')}}</span>
                 </a>
             </li>
+            @endif
+            @if(session('token'))
+                <li class="nav__item__header">
+                    <a href="{{route('pages::evaluator.index', ['locale' => app()->getLocale(), 'token' =>session('token')])}}" class="nav__link__header {{ request()->routeIs('pages::evaluator.index') ? 'active' : '' }}" aria-label="{{__('navigation.go_home')}}" title="{{__('navigation.go_home')}}">
+                    <span>
+                    <svg class="home-icon"  width="15" height="14">
+                    <use href="#home-icon"></use>
+                    </svg>
+                    </span><span><!--Accueil-->
+                    {{__('navigation.homepage')}}</span>
+                    </a>
+                </li>
+            @endif
         </ul>
 
+        @if( Auth::user())
         <div class="nav__container__header profile-disconnect-link medium">
             <a href="{{route('pages::profil.index', ['locale' => app()->getLocale()])}}" class="nav__link__header {{ request()->routeIs('pages::profil.index') ? 'active' : '' }}" title="{{__('navigation.go_profile')}}" aria-label="{{__('navigation.go_profile')}}">
                 <span>
@@ -100,6 +135,10 @@
                 </button>
             </form>
         </div>
+        @endif
     </nav>
 
 </header>
+{{--
+https://laravel.com/php/docs/session#the-global-session-helper
+--}}
